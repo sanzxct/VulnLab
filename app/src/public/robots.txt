@@ -2,6 +2,8 @@
 User-agent: *
 Disallow: /admin
 Disallow: /admin/users
+Disallow: /admin/internal
+Disallow: /backup
 Disallow: /.git/
 Disallow: /api/
 # staging: http://staging.bytebazaar.local/  (debug build)

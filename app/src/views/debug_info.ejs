@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<div class="panel">
+  <h1>Debug Information (Internal)</h1>
+  <div class="notice">
+    <strong>Warning:</strong> This diagnostic page was left enabled from development (see HTML comment TODO).
+  </div>
+  <pre class="pre">NODE_ENV=<%= info.nodeEnv %>
+APP_PORT=<%= info.port %>
+STAGING=<%= info.staging %>
+SECRET_KEY=<%= info.secretKey %>
+SESSION_SECRET=<%= info.sessionSecret %>
+DB_HOST=<%= info.dbHost %>
+DB_NAME=<%= info.dbName %>
+DB_USER=<%= info.dbUser %>
+INTERNAL_API_KEY=<%= info.internalApiKey %>
+INTERNAL_SERVICE_URL=<%= info.internalService %>
+FLAG=<%= info.flag %></pre>
+</div>
+<%- include('partials/footer') %>

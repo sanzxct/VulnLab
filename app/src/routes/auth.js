@@ -66,8 +66,13 @@ router.post('/login', async (req, res, next) => {
       [email]
     );
     const u = rows[0];
-    if (!u || !bcrypt.compareSync(password, u.password_hash)) {
-      return res.status(401).render('login', { title: 'Log in', error: 'Invalid credentials.', next: nextUrl });
+    // #15 username enumeration: distinct messages (plus bcrypt timing) reveal
+    // whether an account exists.
+    if (!u) {
+      return res.status(401).render('login', { title: 'Log in', error: 'Username or email not found.', next: nextUrl });
+    }
+    if (!bcrypt.compareSync(password, u.password_hash)) {
+      return res.status(401).render('login', { title: 'Log in', error: 'Incorrect password for that account.', next: nextUrl });
     }
     await db.query('INSERT INTO carts (user_id) VALUES ($1) ON CONFLICT (user_id) DO NOTHING', [u.id]);
     req.session.userId = u.id;
@@ -95,9 +100,11 @@ router.post('/forgot-password', async (req, res, next) => {
     const email = String(req.body.email || '').trim().toLowerCase();
     const { rows } = await db.query('SELECT id, email FROM users WHERE lower(email) = $1', [email]);
     let devLink = null;
+    let message = 'No account found with that email address.';
     if (rows[0]) {
       const token = tokenForUser(rows[0].id);
       await db.query('UPDATE users SET reset_token = $1, reset_token_created = now() WHERE id = $2', [token, rows[0].id]);
+      message = `Password reset link has been sent to ${rows[0].email}.`;
       // Training convenience: only reveal the link when YOU are resetting YOUR
       // OWN account. This lets a student see the token format (100000 + id)
       // without leaking other users' tokens — the bug is that it's *predictable*.
@@ -108,7 +115,7 @@ router.post('/forgot-password', async (req, res, next) => {
     res.render('forgot', {
       title: 'Forgot password',
       devLink,
-      message: 'If an account exists for that address, a password-reset link has been sent.',
+      message,
     });
   } catch (err) {
     next(err);

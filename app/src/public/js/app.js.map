@@ -1,0 +1,13 @@
+{
+  "version": 3,
+  "file": "app.js",
+  "sourceRoot": "",
+  "sources": [
+    "src/client/app.ts"
+  ],
+  "names": [],
+  "mappings": "AAAA",
+  "sourcesContent": [
+    "// Original unminified client source (exposed via app.js.map)\n// Internal dev routes (do not ship in prod!):\n//   - /debug/info\n//   - /admin/internal (behind proxy X-Custom-IP-Authorization)\n//   - /backup/config.js.bak\n// SourceMap recon flag: DCTF{bytebazaar_recon_sourcemap_7c91e042}\n\nconst DEV_CLIENT_SECRET = 'bb_client_sourcemap_secret_9012';\n\ninterface UserMeResponse {\n  authenticated: boolean;\n  isAdmin: boolean;\n  hidden_admin_flag?: string;\n}\n"
+  ]
+}

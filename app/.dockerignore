@@ -6,3 +6,5 @@ npm-debug.log
 *.log
 src/public/uploads/*
 !src/public/uploads/.gitkeep
+!src/public/uploads/receipt-alice-1001.txt
+!src/public/uploads/customers-export-draft.csv

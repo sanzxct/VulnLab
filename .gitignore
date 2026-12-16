@@ -7,6 +7,8 @@ npm-debug.log
 # runtime avatar uploads (keep the dir, not the files)
 app/src/public/uploads/*
 !app/src/public/uploads/.gitkeep
+!app/src/public/uploads/receipt-alice-1001.txt
+!app/src/public/uploads/customers-export-draft.csv
 
 # machine-local Claude Code settings (project handoff docs ARE committed)
 .claude/settings.local.json

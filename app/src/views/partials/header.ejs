@@ -10,6 +10,7 @@
     Warm-up (#1): every response carries an X-PHC-Intercept-Reward header.
     Intercept this request in your proxy to grab your first flag.
   -->
+  <!-- TODO: hapus /debug/info sebelum rilis -->
 </head>
 <body<%= config.staging ? ' data-staging="1"' : '' %>>
   <% if (config.staging) { %><div class="staging-ribbon">STAGING · staging.bytebazaar.local · debug build</div><% } %>

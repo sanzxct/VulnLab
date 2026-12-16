@@ -1,0 +1,4 @@
+ByteBazaar Order Receipt #1001
+Customer: Alice Nguyen (alice@bytebazaar.local)
+Items: Mechanical Keyboard "Clacker Pro" x1, Braided USB-C Cable x2
+Note: Internal uploads directory listing check — DCTF{bytebazaar_recon_uploads_5b19c834}

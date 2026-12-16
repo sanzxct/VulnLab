@@ -54,7 +54,7 @@ router.get('/search', async (req, res, next) => {
   res.cookie('rxss_reward', config.FLAGS.reflected_xss, { httpOnly: false, sameSite: 'lax', encode: (v) => v });
 
   if (q === '') {
-    return res.render('search', { title: 'Search', q, results: [], dbError: null, sql: null });
+    return res.render('search', { title: 'Search', q, results: [], dbError: null, sql: null, schemaInfo: null });
   }
 
   // !!! Intentionally vulnerable: raw string interpolation, no parameters. !!!
@@ -65,15 +65,16 @@ router.get('/search', async (req, res, next) => {
     `FROM products WHERE name ILIKE '%${q}%' OR description ILIKE '%${q}%' ORDER BY id`;
   try {
     const { rows: results } = await db.readonlyQuery(sql);
-    res.render('search', { title: `Search: ${q}`, q, results, dbError: null, sql: null });
+    res.render('search', { title: `Search: ${q}`, q, results, dbError: null, sql: null, schemaInfo: null });
   } catch (err) {
-    // Verbose DB error leaks the query -> enables error-based SQLi (#5).
+    // Verbose DB error leaks the query + table/column metadata -> enables error-based SQLi (#5).
     res.status(200).render('search', {
       title: `Search: ${q}`,
       q,
       results: [],
-      dbError: err.message,
+      dbError: `${err.message}${err.code ? ` (PostgreSQL SQLSTATE ${err.code})` : ''}`,
       sql,
+      schemaInfo: 'Tables & columns: products(id, seller_id, name, description, price, category, image_url, stock) | users(id, username, email, password_hash, role) | secrets(id, name, secret_value)',
     });
   }
 });

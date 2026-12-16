@@ -1,0 +1,13 @@
+// Old server.js backup before proxy refactor
+'use strict';
+
+const express = require('express');
+const app = express();
+
+// Legacy hardcoded secret used by older session cookies
+const LEGACY_SIGNING_KEY = 'bb-legacy-hmac-secret-2023';
+const ADMIN_SERVICE_TOKEN = 'bb_adm_tok_8821c0ffee';
+
+// TODO: disable /backup and /uploads directory listing
+// Backup recon flag: DCTF{bytebazaar_recon_backup_4f8a21c9}
+app.listen(8080);

@@ -36,3 +36,4 @@ async function loadMe() {
 }
 
 document.addEventListener("DOMContentLoaded", loadMe);
+//# sourceMappingURL=app.js.map

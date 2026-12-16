@@ -149,7 +149,7 @@ per bug. (Any damage it does to seed data self-heals on the next reset.)
 
 ## The planted bugs (student-facing summary)
 
-Twelve intentional bugs, mapped to the course sessions. Details/payloads are in
+Intentional bugs, mapped to the course sessions (original 12 + 5 recon/info-disclosure & auth labs). Details/payloads are in
 the answer key.
 
 | # | Class | Where | Session |
@@ -158,7 +158,7 @@ the answer key.
 | 2 | Client-side trust | `/api/me` `isAdmin` field | 1–2 |
 | 3 | Reflected XSS | Search `?q=` | 2 |
 | 4 | Stored XSS | Product review | 2 |
-| 5 | SQL injection | Product search filter | 2 |
+| 5 | SQL injection & verbose error | Product search filter (`/search?q=`) | 2 |
 | 6 | IDOR | `GET /api/orders/{id}` | 2 |
 | 7 | Broken access control | `/admin`, `/api/admin/stats` | 2 |
 | 8 | SSRF | Seller "import image from URL" | 2 |
@@ -166,6 +166,11 @@ the answer key.
 | 10 | Auth/session | Predictable password-reset token | 2–3 |
 | 11 | Recon disclosure | `/.git/`, stack trace, JS key, staging `/debug` | 2 |
 | 12 | Hidden bonus (BFLA) | `POST /api/orders/{id}/cancel` | 3 |
+| 13 | Recon — backup files | `/robots.txt` → `/backup/` (`config.js.bak`, `server.js.bak`) | 2 |
+| 14 | Recon — leaked HTML comment | HTML comment → `/debug/info` | 2 |
+| 15 | Username enumeration | `/login`, `/forgot-password` response differences | 2–3 |
+| 16 | Auth bypass via HTTP `TRACE` | `TRACE` proxy header reflection → `/admin/internal` | 3 |
+| 17 | Recon — headers, listings & dotfiles | Legacy `Server`/`X-Powered-By`, `/uploads/`, `/.env`, `/.DS_Store`, `/js/app.js.map` | 2 |
 
 The footer disclaimer and the `/api/docs` page are in-app starting points.
 

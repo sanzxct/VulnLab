@@ -44,4 +44,23 @@ router.get('/admin/users', async (req, res, next) => {
   }
 });
 
+// ---- #16 TRACE + proxy header auth bypass ----------------------------------
+// Restricted to requests carrying X-Custom-IP-Authorization: 127.0.0.1
+// (injected by the simulated reverse proxy, discoverable via HTTP TRACE).
+router.get('/admin/internal', (req, res) => {
+  const ipAuth = String(req.get('x-custom-ip-authorization') || '').trim();
+  if (ipAuth !== '127.0.0.1') {
+    return res.status(403).render('error', {
+      title: 'Forbidden',
+      message: 'Access denied: /admin/internal is restricted to local trusted proxy clients (127.0.0.1).',
+      stack: null,
+    });
+  }
+  res.render('admin_internal', {
+    title: 'Admin — internal proxy console',
+    flag: config.FLAGS.trace_bypass,
+    headerUsed: ipAuth,
+  });
+});
+
 module.exports = router;

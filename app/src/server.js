@@ -30,17 +30,32 @@ app.use(session({
   cookie: { httpOnly: true, sameSite: 'lax', maxAge: 1000 * 60 * 60 * 8 },
 }));
 
-// ---- warm-up / recon traffic (#1) -----------------------------------------
-// Every response advertises the server and drops a "reward" header + a
-// deliberately non-HttpOnly hint cookie, so the Burp intercept warm-up lab has
-// real, inspectable traffic to look at.
+// ---- warm-up / recon traffic (#1 & #17) ----------------------------------
+// Every response advertises legacy server versions and drops a "reward" header
+// + a deliberately non-HttpOnly hint cookie.
 app.use((req, res, next) => {
-  res.setHeader('X-Powered-By', 'ByteBazaar/1.0 (Express)');
+  res.setHeader('Server', 'Apache/2.4.41 (Ubuntu) OpenSSL/1.1.1f');
+  res.setHeader('X-Powered-By', 'Express/4.17.1 (PHP/7.4.3)');
   res.setHeader('X-PHC-Intercept-Reward', config.FLAGS.intercept);
   if (!req.cookies || !req.cookies.bb_visited) {
     res.cookie('bb_visited', '1', { httpOnly: false, sameSite: 'lax' });
   }
   next();
+});
+
+// ---- HTTP TRACE reflection (#16: leaks proxy-injected internal header) -----
+// Simulates a reverse proxy that appends X-Custom-IP-Authorization before
+// forwarding requests to the backend, allowing discovery via TRACE.
+app.use((req, res, next) => {
+  if (req.method !== 'TRACE') return next();
+  const lines = [`TRACE ${req.originalUrl} HTTP/${req.httpVersion}`];
+  for (const [k, v] of Object.entries(req.headers)) {
+    lines.push(`${k}: ${Array.isArray(v) ? v.join(', ') : v}`);
+  }
+  if (!req.headers['x-custom-ip-authorization']) {
+    lines.push('X-Custom-IP-Authorization: 127.0.0.1');
+  }
+  res.status(200).type('message/http').send(lines.join('\r\n') + '\r\n');
 });
 
 // ---- exposed .git (#11 recon) ---------------------------------------------
@@ -53,8 +68,11 @@ const gitDir = path.join(__dirname, '..', 'git_exposed', 'dotgit');
 app.use('/.git', serveIndex(gitDir, { icons: true }));
 app.use('/.git', express.static(gitDir, { dotfiles: 'allow' }));
 
-// ---- static assets --------------------------------------------------------
-app.use('/', express.static(path.join(__dirname, 'public'), { dotfiles: 'ignore' }));
+// ---- static assets + directory listings (/backup, /uploads) ---------------
+const publicDir = path.join(__dirname, 'public');
+app.use('/backup', serveIndex(path.join(publicDir, 'backup'), { icons: true }));
+app.use('/uploads', serveIndex(path.join(publicDir, 'uploads'), { icons: true }));
+app.use('/', express.static(publicDir, { dotfiles: 'ignore' }));
 
 // ---- per-request user context ---------------------------------------------
 app.use(loadUser);

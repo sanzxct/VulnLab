@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<h1>Admin · Internal Proxy Console</h1>
+<div class="notice">
+  Authenticated via trusted reverse-proxy header (<code>X-Custom-IP-Authorization: <%= headerUsed %></code>).
+</div>
+<div class="panel">
+  <h2>Internal Operations</h2>
+  <p class="muted">
+    This console only permits requests originating from <code>127.0.0.1</code> as asserted by the proxy header.
+    Sending an HTTP <code>TRACE</code> request reveals headers appended by the upstream proxy.
+  </p>
+  <p>Reward flag:</p>
+  <div class="flag"><%= flag %></div>
+</div>
+<%- include('partials/footer') %>

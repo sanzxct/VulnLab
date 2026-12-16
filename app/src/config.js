@@ -38,6 +38,18 @@ const FLAGS = {
   recon_staging:  'DCTF{bytebazaar_recon_staging_5ta91n9}',
   // #12 hidden bonus: BFLA - cancel ANY user's order (session 3)
   bonus:          'DCTF{bytebazaar_bonus_bola_deadc0de}',
+  // #13 robots.txt /backup/*.bak exposed credentials & key
+  recon_backup:   'DCTF{bytebazaar_recon_backup_4f8a21c9}',
+  // #14 leaked HTML comment -> /debug/info env & SECRET_KEY
+  recon_debug_info: 'DCTF{bytebazaar_recon_debuginfo_91d3e7b2}',
+  // #15 username enumeration -> weak support account
+  enum_user:      'DCTF{bytebazaar_enum_user_6c4e9a10}',
+  // #16 HTTP TRACE proxy header reflection -> /admin/internal bypass
+  trace_bypass:   'DCTF{bytebazaar_trace_bypass_8e2f4b91}',
+  // #17 exposed .env / .DS_Store / /uploads listing / app.js.map
+  recon_dotfiles: 'DCTF{bytebazaar_recon_dotfiles_3a7d1e55}',
+  recon_sourcemap:'DCTF{bytebazaar_recon_sourcemap_7c91e042}',
+  recon_uploads:  'DCTF{bytebazaar_recon_uploads_5b19c834}',
 };
 
 const config = {

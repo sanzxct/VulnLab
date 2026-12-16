@@ -1,0 +1,17 @@
+// ByteBazaar legacy backup configuration (DO NOT DEPLOY)
+// Saved temporarily during migration — remove /backup before launch!
+
+module.exports = {
+  db: {
+    host: '10.24.8.15',
+    port: 5432,
+    user: 'bytebazaar_prod',
+    password: 'BbPr0d!DB_2024_legacy',
+    database: 'bytebazaar',
+  },
+  apiKeys: {
+    stripeSecret: 'sk_test_bytebazaar_9910aabbccddeeff',
+    internalWebhookSecret: 'whsec_bb_7721f0e9a2c4',
+  },
+  backupFlag: 'DCTF{bytebazaar_recon_backup_4f8a21c9}',
+};

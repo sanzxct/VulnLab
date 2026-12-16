@@ -48,6 +48,10 @@ const SEED_USERS = [
     role: 'admin', is_admin: true, full_name: 'Site Administrator',
     address: 'ByteBazaar HQ',
     bio: 'ByteBazaar operations.' },
+  { id: 6, username: 'support', email: 'support@bytebazaar.local', pw: 'password123',
+    role: 'user', is_admin: false, full_name: 'ByteBazaar Support',
+    address: 'ByteBazaar Helpdesk',
+    bio: `Customer support triage account. ${FLAGS.enum_user}` },
 ];
 
 const SEED_PRODUCTS = [
