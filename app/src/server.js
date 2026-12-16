@@ -36,7 +36,9 @@ app.use(session({
 app.use((req, res, next) => {
   res.setHeader('Server', 'Apache/2.4.41 (Ubuntu) OpenSSL/1.1.1f');
   res.setHeader('X-Powered-By', 'Express/4.17.1 (PHP/7.4.3)');
-  res.setHeader('X-PHC-Intercept-Reward', config.FLAGS.intercept);
+  if (req.path !== '/admin/internal') {
+    res.setHeader('X-PHC-Intercept-Reward', config.FLAGS.intercept);
+  }
   if (!req.cookies || !req.cookies.bb_visited) {
     res.cookie('bb_visited', '1', { httpOnly: false, sameSite: 'lax' });
   }
